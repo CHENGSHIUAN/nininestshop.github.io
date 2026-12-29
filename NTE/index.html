@@ -215,11 +215,11 @@
                 <div class="id-text">{{ item.id }}</div>
             </div>
             <div class="content-area">
-                <div class="card-box" v-for="(count, cardName) in item.cards" :key="cardName">
-                    <img :src="'images/' + cardName + '.png'">
-                    <span v-if="count > 1" class="card-count-tag">{{ count }}</span>
-                    <span class="card-label">{{ cardName }}</span>
-                </div>
+	<div class="card-box" v-for="(count, cardName) in item.cards" :key="cardName">
+	    <img :src="'images/' + getImageName(cardName) + '.png'" onerror="this.src='https://via.placeholder.com/65?text=?'">
+	    <span v-if="count > 1" class="card-count-tag">{{ count }}</span>
+	    <span class="card-label">{{ cardName }}</span>
+	</div>
             </div>
         </div>
 
@@ -245,6 +245,13 @@ createApp({
         }
     },
     methods: {
+        getImageName(name) {
+            if (name.includes('環石')) return '環石';
+            if (name.includes('捏造骰子')) return '捏造骰子';
+            if (name.includes('質實骰子')) return '質實骰子';
+            if (name.includes('三重鑰匙')) return '三重鑰匙';
+            return name.replace(/\d+個$/, '');
+        },
         changeCount(name, delta) {
             if (!this.searchCounts[name]) this.searchCounts[name] = 0;
             let newValue = this.searchCounts[name] + delta;
